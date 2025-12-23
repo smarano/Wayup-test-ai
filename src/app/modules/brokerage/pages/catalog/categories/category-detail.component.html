@@ -1,0 +1,76 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-3">
+                        <div class="text-3xl font-semibold tracking-tight truncate">{{category.name}}</div>
+                        <brokerage-status-badge [status]="category.status"></brokerage-status-badge>
+                    </div>
+                    <div class="mt-1 text-secondary">Category key: {{id}}</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button mat-stroked-button>Deactivate</button>
+                    <button mat-flat-button [color]="'primary'">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <mat-card class="bg-card lg:col-span-2">
+                <div class="text-lg font-semibold">Category configuration</div>
+                <div class="mt-1 text-sm text-secondary">Defaults used when mediator/agency overrides are not set.</div>
+                <mat-divider class="my-4"></mat-divider>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Default company commission %</mat-label>
+                        <input matInput type="number" [value]="category.defaultCompanyPct">
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                        <mat-label>Default mediator commission %</mat-label>
+                        <input matInput type="number" [value]="category.defaultMediatorPct">
+                    </mat-form-field>
+                </div>
+
+                <div class="mt-4 p-4 rounded-lg border bg-hover">
+                    <div class="text-sm font-semibold">Calculation preview</div>
+                    <div class="mt-2 text-sm text-secondary">
+                        For a contract value of <span class="font-semibold">100’000 CHF</span>:
+                    </div>
+                    <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-card border">
+                            <div class="text-secondary">Company commission</div>
+                            <div class="font-semibold">{{category.defaultCompanyPct}}’000 CHF</div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-card border">
+                            <div class="text-secondary">Mediator commission</div>
+                            <div class="font-semibold">{{category.defaultMediatorPct}}’000 CHF</div>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-secondary">
+                        Preview is illustrative; actual formulas can be configured per agency and mediator.
+                    </div>
+                </div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-lg font-semibold">Governance</div>
+                <mat-divider class="my-4"></mat-divider>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="text-secondary">Status</div>
+                        <brokerage-status-badge [status]="category.status"></brokerage-status-badge>
+                    </div>
+                    <div class="text-xs text-secondary">
+                        Deactivating a category prevents new contracts but keeps historical reporting intact.
+                    </div>
+                </div>
+            </mat-card>
+        </div>
+    </div>
+</div>
+

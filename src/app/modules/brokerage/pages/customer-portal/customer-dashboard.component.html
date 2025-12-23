@@ -1,0 +1,56 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div>
+                <div class="text-3xl font-semibold tracking-tight">Customer dashboard</div>
+                <div class="mt-1 text-secondary">Your signed contracts and documents.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8 space-y-6">
+        <mat-card class="bg-card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="text-lg font-semibold">Signed contracts</div>
+                    <div class="text-sm text-secondary">View details and download documents.</div>
+                </div>
+                <button mat-stroked-button [routerLink]="['/brokerage/customer/contracts']">View all</button>
+            </div>
+            <mat-divider class="my-4"></mat-divider>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-lg border bg-hover" *ngFor="let c of contracts">
+                    <div>
+                        <div class="font-semibold">{{c.id}}</div>
+                        <div class="text-sm text-secondary">{{c.category}}</div>
+                    </div>
+                    <brokerage-status-badge [status]="c.status"></brokerage-status-badge>
+                </div>
+            </div>
+        </mat-card>
+
+        <mat-card class="bg-card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="text-lg font-semibold">Documents</div>
+                    <div class="text-sm text-secondary">Download your contract documents.</div>
+                </div>
+                <button mat-stroked-button [routerLink]="['/brokerage/customer/documents']">View all</button>
+            </div>
+            <mat-divider class="my-4"></mat-divider>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-lg border bg-hover" *ngFor="let d of documents">
+                    <div>
+                        <div class="font-semibold">{{d.file}}</div>
+                        <div class="text-sm text-secondary">{{d.type}}</div>
+                    </div>
+                    <button mat-icon-button matTooltip="Download">
+                        <mat-icon [svgIcon]="'heroicons_outline:download'"></mat-icon>
+                    </button>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>
+

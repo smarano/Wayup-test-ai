@@ -1,0 +1,112 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <!-- Header -->
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div class="min-w-0">
+                    <div class="text-3xl font-semibold tracking-tight leading-8 truncate">
+                        Admin dashboard
+                    </div>
+                    <div class="mt-1 text-secondary">
+                        Contracts, commissions, invoicing and reconciliation at a glance.
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button mat-stroked-button>
+                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:download'"></mat-icon>
+                        <span class="ml-2">Export</span>
+                    </button>
+                    <button class="fuse-mat-button-rounded" mat-flat-button [color]="'primary'">
+                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                        <span class="ml-2">New contract</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8 space-y-6">
+
+        <!-- KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Total contracts value</div>
+                <div class="mt-1 text-2xl font-semibold">{{kpis.totalContractsValueChf | number}} CHF</div>
+                <div class="mt-2 text-xs text-secondary">Confirmed + pending, YTD</div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Commissions expected</div>
+                <div class="mt-1 text-2xl font-semibold">{{kpis.totalCommissionsExpectedChf | number}} CHF</div>
+                <div class="mt-2 text-xs text-secondary">Expected (contract basis)</div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Commissions received</div>
+                <div class="mt-1 text-2xl font-semibold">{{kpis.commissionsReceivedChf | number}} CHF</div>
+                <div class="mt-2 flex items-center justify-between text-xs text-secondary">
+                    <span>{{receivedPct}}% received</span>
+                    <span>{{kpis.commissionsPendingChf | number}} CHF pending</span>
+                </div>
+                <mat-progress-bar class="mt-2" mode="determinate" [value]="receivedPct"></mat-progress-bar>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Mediator payouts</div>
+                <div class="mt-1 text-2xl font-semibold">{{kpis.mediatorPaidChf | number}} CHF</div>
+                <div class="mt-2 text-xs text-secondary">Paid to mediators, YTD</div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Invoices status</div>
+                <div class="mt-2 space-y-2">
+                    <div class="flex items-center justify-between" *ngFor="let i of invoiceStatus">
+                        <brokerage-status-badge [status]="i.status"></brokerage-status-badge>
+                        <div class="text-sm font-semibold">{{i.count}}</div>
+                    </div>
+                </div>
+            </mat-card>
+        </div>
+
+        <!-- Alerts -->
+        <mat-card class="bg-card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="text-lg font-semibold">Alerts</div>
+                    <div class="text-sm text-secondary">Unpaid invoices, pending reconciliation and exceptions.</div>
+                </div>
+                <button mat-stroked-button>
+                    <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:bell'"></mat-icon>
+                    <span class="ml-2">View all</span>
+                </button>
+            </div>
+            <mat-divider class="my-4"></mat-divider>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg border bg-hover" *ngFor="let a of alerts">
+                    <div class="flex items-center justify-between">
+                        <brokerage-status-badge [status]="a.severity"></brokerage-status-badge>
+                        <mat-icon class="icon-size-5 text-secondary" [svgIcon]="'heroicons_outline:chevron-right'"></mat-icon>
+                    </div>
+                    <div class="mt-2 font-semibold">{{a.title}}</div>
+                    <div class="mt-1 text-sm text-secondary">{{a.hint}}</div>
+                </div>
+            </div>
+        </mat-card>
+
+        <!-- Traceability hint -->
+        <mat-card class="bg-card">
+            <div class="flex items-start gap-3">
+                <mat-icon class="icon-size-6 text-primary" [svgIcon]="'heroicons_outline:link'"></mat-icon>
+                <div class="min-w-0">
+                    <div class="font-semibold">Traceability by design</div>
+                    <div class="text-sm text-secondary">
+                        Every payout links to its commissions, which link to contracts, which link to client, mediator, agency and source documents.
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+
+    </div>
+</div>
+

@@ -4,5 +4,13 @@ export const user = {
     name  : 'Brian Hughes',
     email : 'hughes.brian@company.com',
     avatar: 'assets/images/avatars/brian-hughes.jpg',
-    status: 'online'
+    status: 'online',
+
+    /**
+     * Demo role:
+     * - 'admin'    => internal operator / admin workspace
+     * - 'mediator' => mediator (agent) portal
+     * - 'customer' => end-customer portal
+     */
+    role  : 'admin'
 };

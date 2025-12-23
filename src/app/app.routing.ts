@@ -9,15 +9,15 @@ import { InitialDataResolver } from 'app/app.resolvers';
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 export const appRoutes: Route[] = [
 
-    // Redirect empty path to '/dashboards/project'
-    {path: '', pathMatch : 'full', redirectTo: 'dashboards/project'},
+    // Redirect empty path to role-based brokerage workspace
+    {path: '', pathMatch : 'full', redirectTo: 'brokerage'},
 
-    // Redirect signed in user to the '/dashboards/project'
+    // Redirect signed in user to the role-based brokerage workspace
     //
     // After the user signs in, the sign in page will redirect the user to the 'signed-in-redirect'
     // path. Below is another redirection for that path to redirect the user to the desired
     // location. This is a small convenience to keep all main routes together here on this file.
-    {path: 'signed-in-redirect', pathMatch : 'full', redirectTo: 'dashboards/project'},
+    {path: 'signed-in-redirect', pathMatch : 'full', redirectTo: 'brokerage'},
 
     // Auth routes for guests
     {
@@ -74,6 +74,9 @@ export const appRoutes: Route[] = [
             initialData: InitialDataResolver,
         },
         children   : [
+
+            // Brokerage suite (role-based dashboards + modules)
+            {path: 'brokerage', loadChildren: () => import('app/modules/brokerage/brokerage.module').then(m => m.BrokerageModule)},
 
             // Dashboards
             {path: 'dashboards', children: [

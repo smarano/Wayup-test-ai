@@ -1,0 +1,96 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <div class="text-3xl font-semibold tracking-tight">Outgoing invoices</div>
+                    <div class="mt-1 text-secondary">Free-text service descriptions (no catalog), reminders and reference matching (visual).</div>
+                </div>
+                <button class="fuse-mat-button-rounded" mat-flat-button [color]="'primary'">
+                    <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                    <span class="ml-2">Create invoice</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <mat-card class="bg-card lg:col-span-2">
+                <div class="text-lg font-semibold">Invoice list</div>
+                <mat-divider class="my-4"></mat-divider>
+                <div class="overflow-x-auto">
+                    <table mat-table [dataSource]="invoices" class="w-full">
+                        <ng-container matColumnDef="invoiceNumber">
+                            <th mat-header-cell *matHeaderCellDef>Invoice</th>
+                            <td mat-cell *matCellDef="let r">
+                                <div class="font-semibold">{{r.invoiceNumber}}</div>
+                                <div class="text-xs text-secondary truncate">{{r.reference}}</div>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="client">
+                            <th mat-header-cell *matHeaderCellDef>Client</th>
+                            <td mat-cell *matCellDef="let r">{{r.client}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="amount">
+                            <th mat-header-cell *matHeaderCellDef class="text-right">Amount (CHF)</th>
+                            <td mat-cell *matCellDef="let r" class="text-right font-semibold">{{r.amountChf | number}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="status">
+                            <th mat-header-cell *matHeaderCellDef>Status</th>
+                            <td mat-cell *matCellDef="let r">
+                                <brokerage-status-badge [status]="r.status"></brokerage-status-badge>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let r" class="text-right">
+                                <button mat-icon-button matTooltip="Send reminder" *ngIf="r.status !== 'Paid'">
+                                    <mat-icon [svgIcon]="'heroicons_outline:mail'"></mat-icon>
+                                </button>
+                                <button mat-icon-button matTooltip="Open">
+                                    <mat-icon [svgIcon]="'heroicons_outline:arrow-right'"></mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                    </table>
+                </div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-lg font-semibold">Create invoice</div>
+                <div class="mt-1 text-sm text-secondary">No predefined services: write a free-text description.</div>
+                <mat-divider class="my-4"></mat-divider>
+
+                <mat-form-field class="w-full" appearance="fill">
+                    <mat-label>Client</mat-label>
+                    <mat-select>
+                        <mat-option [value]="'AlpenTech AG'">AlpenTech AG</mat-option>
+                        <mat-option [value]="'S. Müller'">S. Müller</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field class="w-full" appearance="fill">
+                    <mat-label>Service description</mat-label>
+                    <textarea matInput rows="4" placeholder="e.g. Brokerage service fee for contract review and onboarding"></textarea>
+                </mat-form-field>
+
+                <mat-form-field class="w-full" appearance="fill">
+                    <mat-label>Amount (CHF)</mat-label>
+                    <input matInput type="number" placeholder="0.00">
+                </mat-form-field>
+
+                <button class="w-full fuse-mat-button-rounded" mat-flat-button [color]="'primary'">Issue invoice</button>
+
+                <div class="mt-4 text-xs text-secondary">
+                    Payment reminders and bank matching via reference code are shown as visual indicators.
+                </div>
+            </mat-card>
+        </div>
+    </div>
+</div>
+

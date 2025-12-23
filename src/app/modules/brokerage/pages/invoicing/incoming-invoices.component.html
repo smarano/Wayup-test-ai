@@ -1,0 +1,70 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <div class="text-3xl font-semibold tracking-tight">Incoming invoices</div>
+                    <div class="mt-1 text-secondary">Upload (scan/PDF), OCR preview and suggested accounting account (manual override).</div>
+                </div>
+                <button class="fuse-mat-button-rounded" mat-flat-button [color]="'primary'">
+                    <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:upload'"></mat-icon>
+                    <span class="ml-2">Upload invoice</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <mat-card class="bg-card lg:col-span-2">
+                <div class="text-lg font-semibold">OCR data preview</div>
+                <div class="mt-1 text-sm text-secondary">Fields are extracted for review before posting.</div>
+                <mat-divider class="my-4"></mat-divider>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-secondary">Supplier</div>
+                        <div class="font-medium">{{ocrPreview.supplier}}</div>
+                    </div>
+                    <div>
+                        <div class="text-secondary">Invoice date</div>
+                        <div class="font-medium">{{ocrPreview.date}}</div>
+                    </div>
+                    <div>
+                        <div class="text-secondary">Amount</div>
+                        <div class="font-semibold">{{ocrPreview.amountChf | number:'1.2-2'}} CHF</div>
+                    </div>
+                    <div>
+                        <div class="text-secondary">Reference</div>
+                        <div class="font-medium truncate">{{ocrPreview.reference}}</div>
+                    </div>
+                </div>
+            </mat-card>
+
+            <mat-card class="bg-card">
+                <div class="text-lg font-semibold">Accounting</div>
+                <div class="mt-1 text-sm text-secondary">Suggested account can be overridden.</div>
+                <mat-divider class="my-4"></mat-divider>
+
+                <mat-form-field class="w-full" appearance="fill">
+                    <mat-label>Suggested account</mat-label>
+                    <mat-select [value]="ocrPreview.suggestedAccount">
+                        <mat-option [value]="ocrPreview.suggestedAccount">{{ocrPreview.suggestedAccount}}</mat-option>
+                        <mat-option [value]="'6500 – Travel'">6500 – Travel</mat-option>
+                        <mat-option [value]="'6700 – Professional services'">6700 – Professional services</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <button class="w-full fuse-mat-button-rounded" mat-flat-button [color]="'primary'">
+                    Post invoice
+                </button>
+
+                <div class="mt-4 text-xs text-secondary">
+                    Bank payment matching via reference code is supported (visual only).
+                </div>
+            </mat-card>
+        </div>
+    </div>
+</div>
+

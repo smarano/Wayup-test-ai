@@ -5,4 +5,8 @@ export interface User
     email: string;
     avatar?: string;
     status?: string;
+    /**
+     * Application role (controls navigation + accessible modules)
+     */
+    role: 'admin' | 'mediator' | 'customer';
 }

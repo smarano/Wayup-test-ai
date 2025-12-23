@@ -1,0 +1,46 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <div class="text-3xl font-semibold tracking-tight">Generated payroll files</div>
+                    <div class="mt-1 text-secondary">Exports created from templates (UI manages generation and storage).</div>
+                </div>
+                <button mat-stroked-button [routerLink]="['/brokerage/payroll/generate']">Generate new</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8">
+        <mat-card class="bg-card">
+            <div class="overflow-x-auto">
+                <table mat-table [dataSource]="rows" class="w-full">
+                    <ng-container matColumnDef="period">
+                        <th mat-header-cell *matHeaderCellDef>Period</th>
+                        <td mat-cell *matCellDef="let r">{{r.period}}</td>
+                    </ng-container>
+                    <ng-container matColumnDef="file">
+                        <th mat-header-cell *matHeaderCellDef>File</th>
+                        <td mat-cell *matCellDef="let r" class="font-medium">{{r.file}}</td>
+                    </ng-container>
+                    <ng-container matColumnDef="generatedAt">
+                        <th mat-header-cell *matHeaderCellDef>Generated</th>
+                        <td mat-cell *matCellDef="let r" class="text-secondary">{{r.generatedAt}}</td>
+                    </ng-container>
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let r" class="text-right">
+                            <button mat-icon-button matTooltip="Download">
+                                <mat-icon [svgIcon]="'heroicons_outline:download'"></mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                </table>
+            </div>
+        </mat-card>
+    </div>
+</div>
+

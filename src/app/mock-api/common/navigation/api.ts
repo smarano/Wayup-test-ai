@@ -2,23 +2,24 @@ import { Injectable } from '@angular/core';
 import { cloneDeep } from 'lodash-es';
 import { FuseNavigationItem } from '@fuse/components/navigation';
 import { FuseMockApiService } from '@fuse/lib/mock-api';
-import { compactNavigation, defaultNavigation, futuristicNavigation, horizontalNavigation } from 'app/mock-api/common/navigation/data';
+import { user as userData } from 'app/mock-api/common/user/data';
+import { BrokerageRole, getBrokerageNavigation } from 'app/mock-api/common/navigation/brokerage-navigation';
 
 @Injectable({
     providedIn: 'root'
 })
 export class NavigationMockApi
 {
-    private readonly _compactNavigation: FuseNavigationItem[] = compactNavigation;
-    private readonly _defaultNavigation: FuseNavigationItem[] = defaultNavigation;
-    private readonly _futuristicNavigation: FuseNavigationItem[] = futuristicNavigation;
-    private readonly _horizontalNavigation: FuseNavigationItem[] = horizontalNavigation;
+    private readonly _defaultNavigation: FuseNavigationItem[];
 
     /**
      * Constructor
      */
     constructor(private _fuseMockApiService: FuseMockApiService)
     {
+        // Role-based navigation (mock)
+        this._defaultNavigation = getBrokerageNavigation(userData.role as BrokerageRole);
+
         // Register Mock API handlers
         this.registerHandlers();
     }
@@ -37,48 +38,14 @@ export class NavigationMockApi
         // -----------------------------------------------------------------------------------------------------
         this._fuseMockApiService
             .onGet('api/common/navigation')
-            .reply(() => {
-
-                // Fill compact navigation children using the default navigation
-                this._compactNavigation.forEach((compactNavItem) => {
-                    this._defaultNavigation.forEach((defaultNavItem) => {
-                        if ( defaultNavItem.id === compactNavItem.id )
-                        {
-                            compactNavItem.children = cloneDeep(defaultNavItem.children);
-                        }
-                    });
-                });
-
-                // Fill futuristic navigation children using the default navigation
-                this._futuristicNavigation.forEach((futuristicNavItem) => {
-                    this._defaultNavigation.forEach((defaultNavItem) => {
-                        if ( defaultNavItem.id === futuristicNavItem.id )
-                        {
-                            futuristicNavItem.children = cloneDeep(defaultNavItem.children);
-                        }
-                    });
-                });
-
-                // Fill horizontal navigation children using the default navigation
-                this._horizontalNavigation.forEach((horizontalNavItem) => {
-                    this._defaultNavigation.forEach((defaultNavItem) => {
-                        if ( defaultNavItem.id === horizontalNavItem.id )
-                        {
-                            horizontalNavItem.children = cloneDeep(defaultNavItem.children);
-                        }
-                    });
-                });
-
-                // Return the response
-                return [
-                    200,
-                    {
-                        compact   : cloneDeep(this._compactNavigation),
-                        default   : cloneDeep(this._defaultNavigation),
-                        futuristic: cloneDeep(this._futuristicNavigation),
-                        horizontal: cloneDeep(this._horizontalNavigation)
-                    }
-                ];
-            });
+            .reply(() => ([
+                200,
+                {
+                    compact   : cloneDeep(this._defaultNavigation),
+                    default   : cloneDeep(this._defaultNavigation),
+                    futuristic: cloneDeep(this._defaultNavigation),
+                    horizontal: cloneDeep(this._defaultNavigation)
+                }
+            ]));
     }
 }

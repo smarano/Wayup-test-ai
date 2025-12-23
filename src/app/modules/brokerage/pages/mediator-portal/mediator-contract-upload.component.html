@@ -1,0 +1,43 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <div class="text-3xl font-semibold tracking-tight">Upload signed contracts</div>
+                    <div class="mt-1 text-secondary">Upload PDFs and they will be linked to the corresponding contract.</div>
+                </div>
+                <button mat-stroked-button [routerLink]="['/brokerage/mediator/contracts']">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8">
+        <mat-card class="bg-card">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="p-6 rounded-lg border bg-hover">
+                    <div class="flex items-start gap-3">
+                        <mat-icon class="icon-size-6 text-primary" [svgIcon]="'heroicons_outline:upload'"></mat-icon>
+                        <div>
+                            <div class="font-semibold">Upload PDF</div>
+                            <div class="text-sm text-secondary">Select signed contract PDFs.</div>
+                            <button class="mt-3 fuse-mat-button-rounded" mat-flat-button [color]="'primary'">Select files</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 rounded-lg border bg-hover">
+                    <div class="flex items-start gap-3">
+                        <mat-icon class="icon-size-6 text-primary" [svgIcon]="'heroicons_outline:link'"></mat-icon>
+                        <div>
+                            <div class="font-semibold">Linking rules</div>
+                            <div class="text-sm text-secondary">
+                                Upload flow asks for contract ID if not detected. Documents stay traceable.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>
+

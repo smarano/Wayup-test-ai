@@ -1,0 +1,59 @@
+<div class="flex flex-col flex-auto min-w-0">
+
+    <div class="bg-card border-b">
+        <div class="flex flex-col w-full max-w-screen-xl mx-auto px-6 sm:px-8 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <div class="text-3xl font-semibold tracking-tight">Mediator dashboard</div>
+                    <div class="mt-1 text-secondary">Monthly commissions summary and assigned contracts.</div>
+                </div>
+                <button mat-stroked-button [routerLink]="['/brokerage/mediator/payouts']">Payout statements</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-screen-xl mx-auto p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Month</div>
+                <div class="mt-1 text-2xl font-semibold">{{month}}</div>
+            </mat-card>
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Earned</div>
+                <div class="mt-1 text-2xl font-semibold">{{summary.earnedChf | number}} CHF</div>
+            </mat-card>
+            <mat-card class="bg-card">
+                <div class="text-sm text-secondary">Paid vs pending</div>
+                <div class="mt-1 flex items-center justify-between">
+                    <div class="text-xl font-semibold">{{summary.paidChf | number}} CHF</div>
+                    <div class="text-sm text-secondary">{{summary.pendingChf | number}} CHF pending</div>
+                </div>
+                <mat-progress-bar class="mt-2" mode="determinate" [value]="paidPct"></mat-progress-bar>
+            </mat-card>
+        </div>
+
+        <mat-card class="bg-card">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="text-lg font-semibold">Assigned contracts</div>
+                    <div class="text-sm text-secondary">Upload signed contracts directly from the portal.</div>
+                </div>
+                <button mat-flat-button [color]="'primary'" [routerLink]="['/brokerage/mediator/contracts/upload']">
+                    <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:upload'"></mat-icon>
+                    <span class="ml-2">Upload signed</span>
+                </button>
+            </div>
+            <mat-divider class="my-4"></mat-divider>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-lg border bg-hover" *ngFor="let c of contracts">
+                    <div>
+                        <div class="font-semibold">{{c.id}} • {{c.client}}</div>
+                        <div class="text-sm text-secondary">{{c.category}}</div>
+                    </div>
+                    <brokerage-status-badge [status]="c.status"></brokerage-status-badge>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>
+
